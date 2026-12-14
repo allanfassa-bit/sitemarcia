@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baixar Prévia — Márciah Abreu Mosaicos</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #081C17;
+        color: #FAF8F4;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: #0F2B23;
+        border: 1px solid rgba(212, 169, 79, 0.4);
+        border-radius: 14px;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #D4A94F;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-family: Georgia, serif;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.25;
+        margin-bottom: 12px;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(230, 226, 216, 0.82);
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 16px 20px;
+        border-radius: 8px;
+        border: none;
+        background: #D4A94F;
+        color: #081C17;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:active { opacity: 0.9; }
+      .link {
+        display: inline-block;
+        margin-top: 16px;
+        color: #E4C27D;
+        font-size: 13px;
+        text-decoration: underline;
+      }
+      .status {
+        margin-top: 14px;
+        font-size: 12px;
+        color: rgba(230, 226, 216, 0.72);
+        min-height: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="kicker">Prévia da Cliente · Arquivo Único</div>
+      <h1>Márciah Abreu Mosaicos</h1>
+      <p>
+        Toque no botão abaixo para baixar o arquivo <strong>apresentacao-marciah-abreu.html</strong> no seu tablet e enviar para a Márciah pelo WhatsApp.
+      </p>
+      <button id="downloadBtn" class="btn" type="button">
+        Baixar apresentacao-marciah-abreu.html
+      </button>
+      <div id="status" class="status"></div>
+      <a class="link" href="/apresentacao-marciah-abreu.html" download="apresentacao-marciah-abreu.html">
+        Link direto de download (alternativo)
+      </a>
+    </main>
+
+    <script>
+      const btn = document.getElementById('downloadBtn');
+      const statusEl = document.getElementById('status');
+
+      async function triggerDownload() {
+        btn.disabled = true;
+        statusEl.textContent = 'Preparando download do arquivo (~4,1 MB)...';
+        try {
+          const res = await fetch('/apresentacao-marciah-abreu.html');
+          if (!res.ok) throw new Error('Falha ao buscar arquivo');
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'apresentacao-marciah-abreu.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          statusEl.textContent = 'Download iniciado! Confira a pasta Downloads do seu tablet.';
+        } catch (err) {
+          statusEl.textContent = 'Use o link direto alternativo logo abaixo.';
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      btn.addEventListener('click', triggerDownload);
+    </script>
+  </body>
+</html>

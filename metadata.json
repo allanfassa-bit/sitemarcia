@@ -1,0 +1,6 @@
+{
+  "name": "Marciah Abreu Mosaicos",
+  "description": "Ateliê de mosaico artesanal, oficinas de desaceleração, formação profissional e obras sob encomenda por Márciah Abreu em Marília/SP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

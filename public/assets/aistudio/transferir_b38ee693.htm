@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#0d2822" name="theme-color"/>
+<title>Marciah Abreu Mosaicos — Onde Suas Mãos Encontram Presença</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --bg-forest: #081d18;
+      --bg-forest-deep: #051410;
+      --forest-surface: #0d2822;
+      --forest-card: #133930;
+      --forest-border: rgba(214, 238, 228, 0.16);
+      --mint-subtle: #d6eee4;
+      --mint-glow: rgba(214, 238, 228, 0.85);
+      --terracotta: #d97757;
+      --terracotta-soft: #f4c2b2;
+      --sand-warm: #f6f3eb;
+      --sand-cream: #eee9dc;
+      --gold-artisan: #d4a94f;
+      --gold-light: #fbeccb;
+      --ink: #0d2822;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--sand-warm);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      selection-background-color: var(--gold-artisan);
+    }
+
+    ::selection {
+      background: var(--gold-artisan);
+      color: #0d2822;
+    }
+
+    /* Ambient noise & mosaic micro-relief */
+    .stone-texture {
+      background-image: radial-gradient(rgba(13, 40, 34, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .dark-stone-texture {
+      background-image: radial-gradient(rgba(214, 238, 228, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Floating Tesserae in Hero Assembly */
+    .tessera-piece {
+      position: absolute;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+      z-index: 25;
+      transition: box-shadow 0.3s ease;
+      will-change: transform, opacity;
+    }
+
+    .tessera-piece::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: inherit;
+    }
+
+    /* Mosaic frame preview */
+    .mosaic-interactive-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 4 / 5;
+      margin: 0 auto;
+    }
+
+    .mosaic-canvas-base {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      padding: 12px;
+      background: linear-gradient(145deg, #143d34, #081d18);
+      border: 2px solid rgba(212, 169, 79, 0.4);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.6), 0 0 50px rgba(214, 238, 228, 0.08);
+      overflow: hidden;
+    }
+
+    .mosaic-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .mosaic-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.8s ease;
+    }
+
+    .mosaic-interactive-stage:hover .mosaic-image-wrapper img {
+      transform: scale(1.035);
+    }
+
+    /* Target slots around the frame where tesserae lock in place */
+    .frame-border-grid {
+      position: absolute;
+      inset: -14px;
+      border-radius: 46px;
+      border: 2px dashed rgba(212, 169, 79, 0.3);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Badge glow */
+    .pill-badge-glow {
+      box-shadow: 0 0 20px rgba(214, 238, 228, 0.18), inset 0 0 12px rgba(214, 238, 228, 0.1);
+    }
+
+    /* Handcrafted decorative borders */
+    .artisan-frame {
+      border: 1px solid rgba(212, 169, 79, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="stone-texture text-[#0d2822]">
+<!-- SITE HEADER / NAV -->
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-[#081d18]/85 backdrop-blur-md border-b border-[rgba(214,238,228,0.14)]">
+<div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+<a class="flex items-center gap-3.5 group" href="#inicio">
+<div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#d4a94f] to-[#1a5043] flex items-center justify-center text-white font-serif text-xl font-bold shadow-lg shadow-[#d4a94f]/20 group-hover:scale-105 transition-transform duration-300">
+          M
+        </div>
+<div class="flex flex-col">
+<span class="text-white text-sm font-extrabold tracking-[0.16em] uppercase leading-tight font-serif group-hover:text-[#d6eee4] transition-colors">Marciah Abreu</span>
+<span class="text-[#d6eee4]/75 text-[10px] tracking-[0.24em] uppercase font-medium">Mosaicos &amp; Arte Tátil</span>
+</div>
+</a>
+<!-- Desktop Nav items -->
+<nav class="hidden md:flex items-center gap-8 text-[13px] tracking-wider uppercase font-medium text-[#d6eee4]/80"><a class="hover:text-[#d4a94f] transition-colors" href="#neurociencia">Benefícios</a><a class="hover:text-[#d4a94f] transition-colors" href="#marciah">Sobre a Mestre</a><a class="hover:text-[#d4a94f] transition-colors" href="#galeria-alunos">Obras dos Alunos</a><a class="hover:text-[#d4a94f] transition-colors" href="#depoimentos-video">Vídeos de Alunos</a><a class="hover:text-[#d4a94f] transition-colors" href="#cursos">Cursos e Vagas</a></nav>
+<!-- CTA Nav -->
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-2 bg-[#d4a94f] hover:bg-[#e2b963] text-[#081d18] px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-200 shadow-lg shadow-[#d4a94f]/25 hover:shadow-xl hover:shadow-[#d4a94f]/40 hover:-translate-y-0.5" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Gostaria%20de%20conversar%20sobre%20as%20aulas%20de%20mosaico%20e%20encomendas." rel="noopener" target="_blank">
+<span>Falar no WhatsApp</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</a>
+</div>
+</div>
+</header>
+<!-- ============================================================
+       1. HERO SECTION: COM FRASE DE GANCHO IMPACTANTE E METÁFORA
+       E ANIMAÇÃO GSAP SCROLLTRIGGER DE MOSAICO SE MONTANDO
+       ============================================================ -->
+<section class="relative bg-gradient-to-b from-[#051410] via-[#081d18] to-[#0d2822] text-white pt-36 pb-24 lg:pt-40 lg:pb-32 overflow-hidden dark-stone-texture" id="inicio">
+<!-- Ambient glowing blurs -->
+<div class="absolute top-1/4 left-1/10 w-96 h-96 bg-[#2e7d69]/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-10 right-1/12 w-[30rem] h-[30rem] bg-[#d4a94f]/15 rounded-full blur-[110px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+<!-- Coluna de Texto: Gancho Psicológico e Editorial de Alto Impacto -->
+<div class="lg:col-span-7 flex flex-col gap-6" id="hero-editorial">
+<!-- Tag de abertura marcante -->
+<div class="inline-flex items-center gap-3 w-fit px-4 py-1.5 rounded-full bg-[#133930]/80 border border-[#d6eee4]/20 text-[#d6eee4] text-[11px] font-semibold tracking-[0.2em] uppercase pill-badge-glow">
+<span class="w-2 h-2 rounded-full bg-[#d4a94f] animate-pulse"></span>
+<span>Para quem já tentou de tudo para desacelerar</span>
+</div>
+<!-- Título com gancho editorial profundo -->
+<h1 class="font-serif text-3xl sm:text-4xl lg:text-[3.45rem] font-normal leading-[1.12] tracking-tight text-white">
+            Sua mente não descansa só porque você <span class="italic text-[#d6eee4] font-light">fechou os olhos</span>.<br/>
+            Ela descansa quando suas mãos encontram <span class="text-[#d4a94f] italic font-semibold">presença</span>.
+          </h1>
+<!-- Nota artesanal em tipografia orgânica -->
+<div class="flex items-center gap-3 font-['Caveat',cursive] text-2xl lg:text-3xl text-[#d4a94f] -mt-1 transform -rotate-1">
+<span>“Criar com as mãos traz foco, alívio e equilíbrio real.”</span>
+</div>
+<!-- Lead conectado aos benefícios e neurociência do mosaico -->
+<p class="text-base sm:text-lg text-[#d6eee4]/85 font-light leading-relaxed max-w-2xl">
+            Se aplicativos de meditação guiada, respiração forçada e medicamentos não acalmaram o excesso de ruído mental, experimente a <strong>ancoragem concreta do mosaico artesanal</strong>. Cortar, planejar e encaixar fragmentos reais estimula a <strong>neuroplasticidade</strong>, reduz o cortisol e devolve o equilíbrio profundo que nenhuma tela digital consegue entregar.
+          </p>
+<!-- Ações principais -->
+<div class="flex flex-wrap items-center gap-4 pt-3">
+<a class="inline-flex items-center gap-3 bg-[#d4a94f] hover:bg-[#e2b963] text-[#081d18] px-8 py-4 rounded-full font-bold text-xs uppercase tracking-[0.16em] transition-all duration-300 shadow-xl shadow-[#d4a94f]/30 hover:shadow-2xl hover:shadow-[#d4a94f]/50 hover:-translate-y-1" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Quero%20conhecer%20os%20cursos%20de%20mosaico%20para%20desacelerar%20a%20mente." rel="noopener" target="_blank">
+<span>Descobrir Cursos e Oficinas</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 border border-[#d6eee4]/30 hover:border-[#d6eee4] text-[#d6eee4] hover:bg-[#d6eee4]/10 px-7 py-4 rounded-full font-semibold text-xs uppercase tracking-[0.14em] transition-all duration-200" href="#neurociencia">
+<span class="material-symbols-outlined text-sm text-[#d4a94f]">psychology</span>
+<span>Por Que Funciona?</span>
+</a>
+</div>
+<!-- Pilares de Confiança -->
+<div class="grid grid-cols-3 gap-6 pt-8 mt-2 border-t border-[rgba(214,238,228,0.12)]">
+<div>
+<span class="block font-serif text-2xl lg:text-3xl font-bold text-[#d4a94f]">15+ Anos</span>
+<span class="text-[11px] uppercase tracking-wider text-[#d6eee4]/70">Dedicados ao Mosaico</span>
+</div>
+<div>
+<span class="block font-serif text-2xl lg:text-3xl font-bold text-[#d6eee4]">+1.000</span>
+<span class="text-[11px] uppercase tracking-wider text-[#d6eee4]/70">Vidas e Alunos Inspirados</span>
+</div>
+<div>
+<span class="block font-serif text-2xl lg:text-3xl font-bold text-[#d97757]">100% Tátil</span>
+<span class="text-[11px] uppercase tracking-wider text-[#d6eee4]/70">Antídoto Contra Telas</span>
+</div>
+</div>
+</div>
+<!-- Coluna Visual: O Palco Interativo de Tesselas com Montagem GSAP -->
+<div class="lg:col-span-5 relative" id="hero-mosaic-zone">
+<!-- Legenda de interação sutil -->
+<div class="text-center lg:text-right mb-3">
+<span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#d4a94f] font-mono">
+<span class="material-symbols-outlined text-sm">unfold_more</span>
+              Role a página para ver o mosaico se encaixar
+            </span>
+</div>
+<!-- Stage do Mosaico: Elementos voam e se encaixam -->
+<div class="mosaic-interactive-stage relative">
+<!-- Fita decorativa da moldura de montagem -->
+<div class="frame-border-grid"></div>
+<!-- AS TESSELAS CAÓTICAS QUE VOAM E SE ENCAIXAM COM O SCROLLTRIGGER -->
+<!-- Tesselas de cerâmica menta, terracota, ouro e vidro com posições dispersas iniciais -->
+<div class="tessera-piece tessera-target" id="tess-1" style="width: 44px; height: 32px; background: #d6eee4; top: -50px; left: -40px; transform: rotate(-35deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-2" style="width: 38px; height: 38px; background: #d4a94f; top: -30px; right: -50px; transform: rotate(45deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-3" style="width: 50px; height: 28px; background: #d97757; bottom: -45px; left: -30px; transform: rotate(25deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-4" style="width: 34px; height: 42px; background: #2e7d69; bottom: -35px; right: -40px; transform: rotate(-60deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-5" style="width: 32px; height: 32px; background: #f6f3eb; top: 30%; left: -65px; transform: rotate(18deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-6" style="width: 48px; height: 30px; background: #d4a94f; top: 60%; right: -60px; transform: rotate(-28deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-7" style="width: 36px; height: 36px; background: #d97757; top: 12%; right: -45px; transform: rotate(50deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-8" style="width: 42px; height: 26px; background: #1a5043; bottom: 20%; left: -50px; transform: rotate(-42deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-9" style="width: 30px; height: 44px; background: #d6eee4; top: -20px; left: 45%; transform: rotate(15deg);"></div>
+<div class="tessera-piece tessera-target" id="tess-10" style="width: 40px; height: 32px; background: #d4a94f; bottom: -25px; left: 52%; transform: rotate(-12deg);"></div>
+<!-- Moldura Central com a Foto Real Autêntica https://lh3.googleusercontent.com/aida-public/AB6AXuC226wM13zbLaE6ZjL6kwj83sIwIf0HuEFubtYKpl5g-sUw-rDVT_YdEK0MnuBPf95Yi6oMttoAX2cQTHyg4qF59y8aHOPfwkvPBRW-c9BbqXSMjvfXrz2x7a2nOemdIeRPxOCrDE5z11GtNuCjinPiVFeSzC3fOaojP-wpu3j0BO_YiORo2uCETH3j7Z3udUvgu2uJEXvCKH30P9o70_PHXoHrXDkjXbXnG1HR0fJIwxtYm6F9tDZH0w (Alicates, tesselas e peixe em mosaico) -->
+<div class="mosaic-canvas-base" id="mosaic-canvas-target">
+<div class="mosaic-image-wrapper relative">
+<img alt="Mãos trabalhando com alicate de corte, tesselas e mosaico de peixe por Marciah Abreu" class="brightness-95 contrast-105" id="hero-main-photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC226wM13zbLaE6ZjL6kwj83sIwIf0HuEFubtYKpl5g-sUw-rDVT_YdEK0MnuBPf95Yi6oMttoAX2cQTHyg4qF59y8aHOPfwkvPBRW-c9BbqXSMjvfXrz2x7a2nOemdIeRPxOCrDE5z11GtNuCjinPiVFeSzC3fOaojP-wpu3j0BO_YiORo2uCETH3j7Z3udUvgu2uJEXvCKH30P9o70_PHXoHrXDkjXbXnG1HR0fJIwxtYm6F9tDZH0w"/>
+<!-- Overlay gradiente com frase autêntica gravada -->
+<div class="absolute inset-x-0 bottom-0 p-6 pt-16 bg-gradient-to-t from-[#081d18] via-[#081d18]/80 to-transparent">
+<div class="inline-block px-3 py-1 rounded bg-[#d97757] text-white text-[10px] uppercase font-bold tracking-widest mb-2 shadow">
+                    Expressão Pura
+                  </div>
+<p class="font-serif italic text-white text-base lg:text-lg leading-snug drop-shadow-md">
+                    “Um mosaico não traz somente a sua técnica. Nele existe também o seu olhar e a sua história.”
+                  </p>
+<span class="block text-right text-xs text-[#d6eee4]/80 mt-2 font-mono">— Marciah Abreu</span>
+</div>
+</div>
+</div>
+<!-- Selo artesanal flutuante de encaixe e flow -->
+<div class="absolute -bottom-6 -left-6 z-30 bg-[#0d2822] text-[#d6eee4] border border-[#d4a94f] rounded-2xl p-4 shadow-2xl flex items-center gap-3 backdrop-blur-md" id="floating-stamp">
+<div class="w-10 h-10 rounded-full bg-[#d4a94f]/20 text-[#d4a94f] flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<div>
+<span class="block text-[10px] uppercase font-bold tracking-widest text-[#d4a94f]">Estado de Flow</span>
+<span class="text-xs font-semibold text-white">Do Caos ao Encaixe Perfeito</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Onda suave de transição de cor -->
+<div class="w-full h-12 bg-gradient-to-b from-transparent to-[#f6f3eb] mt-16"></div>
+</section>
+<!-- ============================================================
+       2. SEÇÃO NEUROCIÊNCIA & FOCO: O PODER REAL DA PRÁTICA MANUAL
+       (Integrando o texto exato da neuroplasticidade e Imagem 7 / Imagem 3)
+       ============================================================ -->
+<section class="py-24 lg:py-32 bg-[#f6f3eb] relative" id="neurociencia">
+<div class="max-w-7xl mx-auto px-5 lg:px-8">
+<!-- Cabeçalho de Seção Editorial -->
+<div class="max-w-3xl mx-auto text-center mb-16 lg:mb-20">
+<span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#d97757] mb-3">
+<span class="w-6 h-[1.5px] bg-[#d97757]"></span>
+          A Ciência da Presença Manual
+          <span class="w-6 h-[1.5px] bg-[#d97757]"></span>
+</span>
+<h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0d2822] leading-tight font-normal">
+          Enquanto as mãos cortam e encaixam,<br/>
+<em class="italic text-[#d97757]">o excesso de ruído da mente silencia.</em>
+</h2>
+<p class="text-base sm:text-lg text-[#0d2822]/75 mt-5 leading-relaxed">
+          O cérebro humano evoluiu para criar no mundo físico. Quando você substitui a rolagem infinita de redes sociais pelo peso, textura e ritmo das tesselas, uma transformação neurológica imediata acontece.
+        </p>
+</div>
+<!-- Grid com Card em Destaque (Citação de Neurociência Real da Imagem) + 4 Benefícios Comprovados -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Card de Autoridade Científica e Emocional (Texto Original da Imagem 7) -->
+<div class="lg:col-span-5 bg-gradient-to-br from-[#0d2822] to-[#081d18] text-white rounded-3xl p-8 lg:p-10 shadow-2xl relative overflow-hidden flex flex-col justify-between border border-[#133930]">
+<!-- Aspas decorativas em marca d'água -->
+<div class="absolute -top-6 -right-3 font-serif text-[180px] text-white/5 select-none pointer-events-none leading-none">“</div>
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#133930] text-[#d6eee4] text-xs font-medium tracking-wider mb-6">
+<span class="material-symbols-outlined text-sm text-[#d4a94f]">verified</span>
+              Neurociência Aplicada ao Mosaico
+            </div>
+<h3 class="font-serif text-2xl lg:text-3xl text-[#d6eee4] font-normal leading-snug mb-6">
+              "A arte é também um cuidado com a mente e o corpo."
+            </h3>
+<!-- CITAÇÃO EXATA EXTRAÍDA DA FOTO -->
+<blockquote class="text-[#f6f3eb]/90 text-base lg:text-lg leading-relaxed font-light pl-4 border-l-2 border-[#d4a94f] mb-8">
+              “A prática manual ativa a <strong class="text-white font-semibold underline decoration-[#d4a94f] underline-offset-4">neuroplasticidade</strong>, estimula a <strong class="text-white font-semibold">concentração</strong>, melhora a <strong class="text-white font-semibold">coordenação motora</strong> e reduz sintomas de <strong class="text-white font-semibold">estresse, ansiedade e depressão</strong>.”
+            </blockquote>
+</div>
+<div class="pt-6 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="font-['Caveat',cursive] text-2xl text-[#d4a94f] block leading-tight">Cada fragmento é um respiro interior.</span>
+<span class="text-xs text-[#d6eee4]/60 tracking-wider uppercase font-mono">Terapia Tátil Ativa</span>
+</div>
+<div class="w-12 h-12 rounded-full bg-[#133930] flex items-center justify-center text-[#d4a94f]">
+<span class="material-symbols-outlined text-2xl">neurology</span>
+</div>
+</div>
+</div>
+<!-- 4 Pilares de Benefícios Concretos com Design Tátil -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+<!-- Benefício 1 -->
+<div class="bg-white rounded-2xl p-6 lg:p-7 shadow-sm hover:shadow-md transition-shadow border border-[#0d2822]/8 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-[#d6eee4] text-[#0d2822] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-2xl">psychology_alt</span>
+</div>
+<h4 class="font-serif text-xl font-semibold text-[#0d2822] mb-2">Neuroplasticidade Ativa</h4>
+<p class="text-sm text-[#0d2822]/70 leading-relaxed">
+                Ao escolher ângulos, cortar pastilhas e calcular proporções espaciais, seu cérebro cria novas sinapses e rotas neurais que rejuvenescem a cognição.
+              </p>
+</div>
+<span class="text-xs text-[#d97757] font-bold uppercase tracking-wider mt-4 flex items-center gap-1">
+              Estímulo Bi-hemisférico →
+            </span>
+</div>
+<!-- Benefício 2 -->
+<div class="bg-white rounded-2xl p-6 lg:p-7 shadow-sm hover:shadow-md transition-shadow border border-[#0d2822]/8 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-[#fbeccb] text-[#805e19] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-2xl">self_improvement</span>
+</div>
+<h4 class="font-serif text-xl font-semibold text-[#0d2822] mb-2">Flow State Sem Telas</h4>
+<p class="text-sm text-[#0d2822]/70 leading-relaxed">
+                A atenção necessária no alicate e no corte elimina a ruminação de problemas passados ou ansiedades futuras. Você entra no fluxo do momento presente.
+              </p>
+</div>
+<span class="text-xs text-[#d4a94f] font-bold uppercase tracking-wider mt-4 flex items-center gap-1">
+              Desconexão Digital Real →
+            </span>
+</div>
+<!-- Benefício 3 -->
+<div class="bg-white rounded-2xl p-6 lg:p-7 shadow-sm hover:shadow-md transition-shadow border border-[#0d2822]/8 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-[#f4c2b2] text-[#8c371d] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+</div>
+<h4 class="font-serif text-xl font-semibold text-[#0d2822] mb-2">Alívio de Cortisol &amp; Pânico</h4>
+<p class="text-sm text-[#0d2822]/70 leading-relaxed">
+                O ritmo manual contínuo reduz os batimentos cardíacos e a respiração rasa típica do burnout, induzindo relaxamento neuromuscular profundo.
+              </p>
+</div>
+<span class="text-xs text-[#d97757] font-bold uppercase tracking-wider mt-4 flex items-center gap-1">
+              Regulação Emocional →
+            </span>
+</div>
+<!-- Benefício 4 -->
+<div class="bg-white rounded-2xl p-6 lg:p-7 shadow-sm hover:shadow-md transition-shadow border border-[#0d2822]/8 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-[#133930] text-[#d6eee4] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-2xl">palette</span>
+</div>
+<h4 class="font-serif text-xl font-semibold text-[#0d2822] mb-2">Orgulho de Autoria Física</h4>
+<p class="text-sm text-[#0d2822]/70 leading-relaxed">
+                Ao terminar uma peça, você não recebe apenas dopamina efêmera de curtidas virtuais: você segura com as mãos um objeto eterno feito por você.
+              </p>
+</div>
+<span class="text-xs text-[#0d2822] font-bold uppercase tracking-wider mt-4 flex items-center gap-1">
+              Valor Duradouro →
+            </span>
+</div>
+</div>
+</div>
+<!-- Banner de Transição com a Imagem 3 (O mosaico transmite o que você está sentindo) -->
+<div class="mt-14 bg-gradient-to-r from-[#e8e0d1] via-[#f2cbbe]/40 to-[#e8e0d1] rounded-3xl p-8 lg:p-10 border border-[#d97757]/20 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shrink-0 shadow-md border-2 border-white">
+<img alt="O mosaico transmite o que você está sentindo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvN7rde0qoonNZlOGTWBQu5eLp67K0AaHDm-rtQywA76PNv_99NXL76UvvktRrwg_ZemnhvLMAr0g-4x4zTdrTKiiksn3ZA0twlFcNlet7yxuiVnpZFZH7Zq6BT4GJthBOBvH2k0TP8evc7cP3fIwSmwOb6yEhxM71dXCQxLkhVgRGi-e7cqDaOpxjbe9c-726WBQ1qhSvrZyYBUg6Cwj01dB25PhOhaK29G9t5f9z3e3y8yRyIapk1w"/>
+</div>
+<div>
+<span class="font-serif text-lg lg:text-xl font-bold text-[#0d2822] block">
+              "Alguns dias pedem cores suaves, outros pedem contraste..."
+            </span>
+<p class="text-sm text-[#0d2822]/75 mt-1">
+              A arte acompanha o seu estado de espírito e por isso cada peça é absolutamente única.
+            </p>
+</div>
+</div>
+<a class="shrink-0 bg-[#0d2822] hover:bg-[#133930] text-[#d6eee4] px-7 py-3 rounded-full text-xs uppercase tracking-widest font-bold transition-all shadow-md" href="#aprender">
+          Conhecer as Técnicas ↓
+        </a>
+</div>
+</div>
+</section>
+<!-- ============================================================
+       3. SEÇÃO SOBRE A MESTRE MÁRCIAH ABREU (IMAGEM 6 E IMAGEM 5)
+       Tratamento editorial imersivo e biografia autêntica
+       ============================================================ -->
+<section class="py-24 lg:py-32 bg-[#081d18] text-white relative dark-stone-texture" id="marciah">
+<div class="max-w-7xl mx-auto px-5 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- Retrato Editorial Imersivo com https://lh3.googleusercontent.com/aida-public/AB6AXuBzW0WIlO-3G1XqhSYjA-NPgZsNGdl8cYGT8f4Gt0w_oD-RxQA4MN32urdYCzdDxD7yfEhOCmO784y7UK061gld4p2LCcmypEauCY3KA40p3gC4dfaQfnGc3fFNlZ7-GgLxIP8SMFAyj8-11MdEkyPgZpLEz_0OcbcrKLkIuU7FSTqmlrL1ksJX0VLan2Ri9Z1ZqfF4Yh4nZKz82_NBVTxqWZl8Vt8k7PxnUL6GMxfJVHnY9oTntDOGpQ -->
+<div class="lg:col-span-5 relative">
+<!-- Moldura refinada com cantos assimétricos de ateliê -->
+<div class="relative rounded-[36px] overflow-hidden border-2 border-[#d4a94f]/40 shadow-2xl bg-[#0d2822]">
+<img alt="Professora Márciah Abreu com obra sacra e vaso em mosaico colorido" class="w-full h-auto object-cover object-top hover:scale-102 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzW0WIlO-3G1XqhSYjA-NPgZsNGdl8cYGT8f4Gt0w_oD-RxQA4MN32urdYCzdDxD7yfEhOCmO784y7UK061gld4p2LCcmypEauCY3KA40p3gC4dfaQfnGc3fFNlZ7-GgLxIP8SMFAyj8-11MdEkyPgZpLEz_0OcbcrKLkIuU7FSTqmlrL1ksJX0VLan2Ri9Z1ZqfF4Yh4nZKz82_NBVTxqWZl8Vt8k7PxnUL6GMxfJVHnY9oTntDOGpQ"/>
+<!-- Card sobreposto de credencial de ateliê -->
+<div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-[#081d18]/90 backdrop-blur-md border border-[rgba(214,238,228,0.2)]">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-[10px] uppercase font-bold tracking-widest text-[#d4a94f]">Ateliê &amp; Ensino</span>
+<span class="block font-serif text-lg text-white font-semibold">Márciah Abreu</span>
+</div>
+<div class="text-right">
+<span class="text-xs text-[#d6eee4] font-medium">Marília / SP</span>
+<span class="block text-[10px] text-white/60">Desde 2005</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pílula flutuante de autoridade -->
+<div class="absolute -top-5 -right-5 bg-[#d4a94f] text-[#081d18] p-4 rounded-2xl shadow-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-3xl">brush</span>
+<div>
+<span class="block font-serif text-xl font-bold leading-tight">100%</span>
+<span class="text-[9px] uppercase font-extrabold tracking-wider">Paixão &amp; Técnica</span>
+</div>
+</div>
+</div>
+<!-- Conteúdo Biográfico com o texto literal e nobre da mestre artesã -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#d6eee4]">
+<span class="w-6 h-[1.5px] bg-[#d4a94f]"></span>
+<span>Quem Conduz Sua Jornada</span>
+</div>
+<h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">
+            Prazer, sou <span class="italic text-[#d4a94f]">Márciah Abreu</span>.<br/>
+            Professora, artesã e empreendedora.
+          </h2>
+<!-- Texto autêntico do post do Instagram e da história da Márciah -->
+<div class="text-[#f6f3eb]/85 space-y-4 text-base lg:text-lg font-light leading-relaxed">
+<p>
+              "Desde 2005, busco me profissionalizar em trabalhos manuais, mas foi em 2011 que passei a <strong>dedicar minha vida ao mosaico</strong> como uma forma não apenas de ensinar técnica, mas de oferecer um <strong>espaço de respiro emocional, silêncio e reconexão interior</strong>."
+            </p>
+<p>
+              Em meu ateliê, vi advogados, médicos, aposentados, mães e jovens redescobrirem o ritmo natural de seus pensamentos. O mosaico ensina que pedaços quebrados não são o fim: são exatamente a matéria-prima para criar algo ainda mais resistente e belo.
+            </p>
+</div>
+<!-- O Que Você Vai Aprender (Estrutura Exata da Foto 6) -->
+<div class="bg-[#0d2822] rounded-3xl p-6 lg:p-8 border border-[#133930] shadow-inner mt-2">
+<h3 class="font-serif text-xl text-[#d4a94f] font-semibold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">school</span>
+              Comigo você vai aprender de verdade:
+            </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#f6f3eb]/90">
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#d6eee4]/20 text-[#d6eee4] flex items-center justify-center text-xs">✓</span>
+<span>Mosaicos em madeiras e vidros</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#d6eee4]/20 text-[#d6eee4] flex items-center justify-center text-xs">✓</span>
+<span>Mosaicos em cerâmicas e cimentos</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#d6eee4]/20 text-[#d6eee4] flex items-center justify-center text-xs">✓</span>
+<span>Murais artísticos de mosaico</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#d6eee4]/20 text-[#d6eee4] flex items-center justify-center text-xs">✓</span>
+<span>Pintura em madeira e cerâmica</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#d6eee4]/20 text-[#d6eee4] flex items-center justify-center text-xs">✓</span>
+<span>Acabamento, rejunte e finalização</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#d6eee4]/20 text-[#d6eee4] flex items-center justify-center text-xs">✓</span>
+<span>Harmonia cromática e paginação</span>
+</div>
+</div>
+<div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between flex-wrap gap-4">
+<span class="font-['Caveat',cursive] text-2xl text-[#d4a94f]">
+                "Mas, acima de tudo, aprende que criar com as mãos traz foco e equilíbrio."
+              </span>
+<a class="text-xs uppercase tracking-widest text-[#d6eee4] hover:text-[#d4a94f] font-bold underline" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Gostaria%20de%20saber%20sobre%20as%20suas%20pr%C3%B3ximas%20turmas%20de%20alunos." rel="noopener" target="_blank">
+                Ver Turmas Abertas ↗
+              </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================
+       4. SEÇÃO: O QUE VOCÊ APRENDE A CRIAR (VALOR PERCEPTÍVEL)
+       Mosaicos em madeira, cerâmica, cimento, murais e peças comerciais
+       ============================================================ -->
+<section class="py-24 lg:py-32 bg-[#eee9dc] relative stone-texture" id="aprender">
+<div class="max-w-7xl mx-auto px-5 lg:px-8">
+<div class="max-w-3xl mx-auto text-center mb-16">
+<span class="text-xs font-bold uppercase tracking-[0.24em] text-[#2e7d69] mb-3 block">Habilidades Concretas &amp; Lucrativas</span>
+<h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0d2822] leading-tight font-normal">
+          Da primeira pastilha cortada à<br/>
+<em class="italic text-[#2e7d69]">obra terminada com acabamento impecável.</em>
+</h2>
+<p class="text-base sm:text-lg text-[#0d2822]/70 mt-4 leading-relaxed">
+          Você não precisa de talento prévio ou habilidade de desenho. Nosso método conduz passo a passo, do manuseio seguro dos alicates aos segredos de durabilidade para ambientes internos e externos.
+        </p>
+</div>
+<!-- Grid com 4 Categorias de Criação -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Madeiras e Vidros -->
+<div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#0d2822]/10 flex flex-col justify-between group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-[#d6eee4] text-[#0d2822] flex items-center justify-center text-2xl font-serif mb-6 group-hover:scale-110 transition-transform">
+              01
+            </div>
+<h3 class="font-serif text-2xl text-[#0d2822] font-semibold mb-3">Madeiras &amp; Vidros</h3>
+<p class="text-sm text-[#0d2822]/75 leading-relaxed mb-4">
+              Corte translúcido de gemas, espelhos e vidrotesselas sobre bases nobres de MDF e madeira de demolição. Perfeito para caixas, bandejas e quadros de iluminação.
+            </p>
+</div>
+<ul class="text-xs space-y-2 text-[#0d2822]/80 border-t border-[#0d2822]/10 pt-4">
+<li class="flex items-center gap-2"><span>•</span> Corte preciso com alicate roldana</li>
+<li class="flex items-center gap-2"><span>•</span> Brilho e refração de luz</li>
+</ul>
+</div>
+<!-- Card 2: Cerâmicas e Cimento -->
+<div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#0d2822]/10 flex flex-col justify-between group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-[#fbeccb] text-[#805e19] flex items-center justify-center text-2xl font-serif mb-6 group-hover:scale-110 transition-transform">
+              02
+            </div>
+<h3 class="font-serif text-2xl text-[#0d2822] font-semibold mb-3">Cerâmica &amp; Cimento</h3>
+<p class="text-sm text-[#0d2822]/75 leading-relaxed mb-4">
+              Técnica clássica com azulejos esmaltados, pedras naturais e argamassa de alta aderência. Peças impermeáveis para jardins, tampos de mesa e vasos resistentes ao sol e chuva.
+            </p>
+</div>
+<ul class="text-xs space-y-2 text-[#0d2822]/80 border-t border-[#0d2822]/10 pt-4">
+<li class="flex items-center gap-2"><span>•</span> Resistência a intempéries</li>
+<li class="flex items-center gap-2"><span>•</span> Paginação orgânica e geométrica</li>
+</ul>
+</div>
+<!-- Card 3: Murais e Grandes Painéis -->
+<div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#0d2822]/10 flex flex-col justify-between group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-[#f4c2b2] text-[#8c371d] flex items-center justify-center text-2xl font-serif mb-6 group-hover:scale-110 transition-transform">
+              03
+            </div>
+<h3 class="font-serif text-2xl text-[#0d2822] font-semibold mb-3">Murais &amp; Arte Sacra</h3>
+<p class="text-sm text-[#0d2822]/75 leading-relaxed mb-4">
+              Criação de rostos expressivos, imagens sacras com auréolas douradas e painéis de grande escala em fachadas e paredes de destaque residencial e comercial.
+            </p>
+</div>
+<ul class="text-xs space-y-2 text-[#0d2822]/80 border-t border-[#0d2822]/10 pt-4">
+<li class="flex items-center gap-2"><span>•</span> Estudo de proporção facial</li>
+<li class="flex items-center gap-2"><span>•</span> Instalação e assentamento em parede</li>
+</ul>
+</div>
+<!-- Card 4: Acabamento Profissional & Venda -->
+<div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#0d2822]/10 flex flex-col justify-between group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-[#133930] text-[#d6eee4] flex items-center justify-center text-2xl font-serif mb-6 group-hover:scale-110 transition-transform">
+              04
+            </div>
+<h3 class="font-serif text-2xl text-[#0d2822] font-semibold mb-3">Rejunte &amp; Lucro</h3>
+<p class="text-sm text-[#0d2822]/75 leading-relaxed mb-4">
+              O segredo do valor percebido: formulação correta de rejunte sem riscos, selamento duradouro, precificação justa e estratégias para encomendas residenciais e corporativas.
+            </p>
+</div>
+<ul class="text-xs space-y-2 text-[#0d2822]/80 border-t border-[#0d2822]/10 pt-4">
+<li class="flex items-center gap-2"><span>•</span> Acabamento digno de galeria</li>
+<li class="flex items-center gap-2"><span>•</span> Encomendas de alto tíquete</li>
+</ul>
+</div>
+</div>
+</div>
+</section><section class="py-24 lg:py-32 bg-[#051410] text-white relative dark-stone-texture overflow-hidden" id="galeria-alunos"><div class="max-w-7xl mx-auto px-5 lg:px-8"><div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"><div><div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#133930] text-[#d4a94f] text-xs font-bold tracking-[0.2em] uppercase mb-3"><span class="w-2 h-2 rounded-full bg-[#d4a94f]"></span> Galeria Autoral de Alunos</div><h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">Obras Reais Feitas por <br/><span class="text-[#d4a94f] italic">Mãos Que Começaram do Zero</span></h2></div><div class="flex items-center gap-4"><div class="flex items-center gap-2"><button aria-label="Anterior" class="w-12 h-12 rounded-full border border-[#d4a94f]/40 hover:border-[#d4a94f] hover:bg-[#d4a94f] hover:text-[#081d18] text-[#d6eee4] flex items-center justify-center transition-all" onclick="prevStudentWork()"><span class="material-symbols-outlined">arrow_back</span></button><button aria-label="Próximo" class="w-12 h-12 rounded-full border border-[#d4a94f]/40 hover:border-[#d4a94f] hover:bg-[#d4a94f] hover:text-[#081d18] text-[#d6eee4] flex items-center justify-center transition-all" onclick="nextStudentWork()"><span class="material-symbols-outlined">arrow_forward</span></button></div><span class="text-xs font-mono tracking-widest text-[#d6eee4]/70 bg-[#0d2822] px-3 py-2 rounded-xl border border-white/10" id="student-carousel-counter">01 / 06</span></div></div><div class="relative overflow-hidden"><div class="flex gap-6 transition-transform duration-500 ease-out" id="student-works-track"><div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-[#0d2822] rounded-3xl overflow-hidden border border-[#133930] hover:border-[#d4a94f]/60 transition-all duration-300 group flex flex-col justify-between shadow-xl"><div class="relative aspect-[4/5] overflow-hidden bg-black"><img alt="Conjunto de Jardim em Mosaico Geométrico" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn3nZ1mm_Q_XR2jw6n3Cf9ZW_rmwIF1eYsIfZ_yZpGf7lhj0xKu4wiRTZIHateipA-lEu2VDSpvASrtiZ0aq2n6KRzlX6EFbGaOJKhnwwiWNDmXPZIt0aqxWa_u3u_AB2K2PXJ9CM25Jo9acFT3IkGJRJSrS_SLG3RXSs1ii_LflNBPNz2H05Wv424YZ6XafGGf6WNgdkvJTYfc5B6SmwLAcndWO03WyykaazoM24oNgDa1nueRC4H-Q"/><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-[#081d18]/90 text-[#d4a94f] text-[10px] font-bold uppercase tracking-wider border border-[#d4a94f]/40 backdrop-blur-sm">Peça de Aluna</span></div><div class="absolute inset-0 bg-gradient-to-t from-[#0d2822] via-transparent to-transparent opacity-80"></div></div><div class="p-6"><h3 class="font-serif text-xl text-white font-medium mb-1">Conjunto de Jardim em Mosaico Geométrico</h3><p class="text-xs text-[#d4a94f] font-mono mb-3">Autoria: Aluna Beatriz R. · Marília/SP</p><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Tampo circular e banquetas em cerâmica esmaltada, resistente a sol e intempéries. Iniciou sem experiência prévia com cortes.</p></div></div><div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-[#0d2822] rounded-3xl overflow-hidden border border-[#133930] hover:border-[#d4a94f]/60 transition-all duration-300 group flex flex-col justify-between shadow-xl"><div class="relative aspect-[4/5] overflow-hidden bg-black"><img alt="Quadro Sacro em Tesselas Vítreas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNHBW0Puh9y-XQ8F9UFOy5-QO9XWuWlklU_B2904S5_Dft-XweY6Gu_Dcp0XuRd_jhVsXLxbB3l39pLObdp9hUwVje0s-FOMP3rZ7QV3WNKdVsFR7pdL50QlRjpPfAAIwv6wR89w6rT8jH_o1kFFRVpfk6X4iAlOKOuEfJhRkEwFtcqhT-LdY-jmPI8RIG7sWJNqW52kIZbXeFYLH4wzlwCOmptvb8JomYaeWSz1Ja5J5O_Mt1LCuEiw"/><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-[#081d18]/90 text-[#d4a94f] text-[10px] font-bold uppercase tracking-wider border border-[#d4a94f]/40 backdrop-blur-sm">Peça de Aluna</span></div><div class="absolute inset-0 bg-gradient-to-t from-[#0d2822] via-transparent to-transparent opacity-80"></div></div><div class="p-6"><h3 class="font-serif text-xl text-white font-medium mb-1">Quadro Sacro em Tesselas Vítreas</h3><p class="text-xs text-[#d4a94f] font-mono mb-3">Autoria: Aluna Carmen L. · Bauru/SP</p><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Trabalho refinado de micro-corte em expressão facial, tons de terra e auréola luminosa com moldura clássica dourada entalhada.</p></div></div><div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-[#0d2822] rounded-3xl overflow-hidden border border-[#133930] hover:border-[#d4a94f]/60 transition-all duration-300 group flex flex-col justify-between shadow-xl"><div class="relative aspect-[4/5] overflow-hidden bg-black"><img alt="Vasos Decorativos em Gradiente de Cor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeYNpVJlG2CL_eZELVpIQsz5EnHMqBrFbnnSBtJO4Vavon9KVizKVtpuHQuyF63CrsqMW_k8qP2XAF0wzCFHNEs0mQus-xM3GVLAKhx5ikKPeiIYfFB3_10BbkDYjKfwOzA6g7ZYE6JUq31p6o400rCzjRwL2FxJP_MQKHawnt0hKWEYPh7jAAQhToUplgZTgNj41urGknmayHXtb2XHFXIib3S2n34EycIoYDNw_8cjIq8oKZJMXwrQ"/><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-[#081d18]/90 text-[#d4a94f] text-[10px] font-bold uppercase tracking-wider border border-[#d4a94f]/40 backdrop-blur-sm">Peça de Aluno</span></div><div class="absolute inset-0 bg-gradient-to-t from-[#0d2822] via-transparent to-transparent opacity-80"></div></div><div class="p-6"><h3 class="font-serif text-xl text-white font-medium mb-1">Vasos Decorativos em Gradiente de Cor</h3><p class="text-xs text-[#d4a94f] font-mono mb-3">Autoria: Aluno Ricardo S. · Londrina/PR</p><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Conjunto de 7 vasos em cerâmica rústica com mosaico em arco-íris e centro multicolorido. Hoje comercializados para paisagistas.</p></div></div><div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-[#0d2822] rounded-3xl overflow-hidden border border-[#133930] hover:border-[#d4a94f]/60 transition-all duration-300 group flex flex-col justify-between shadow-xl"><div class="relative aspect-[4/5] overflow-hidden bg-black"><img alt="Mandala Floral em Vidro e Cerâmica" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXXNCchh7RA5K4cAmE2tHy1OWhXXnBYLijT6M9FU4dkPkpYi6YwZP-ZTrBYa6FxpzG57A4EO7coNzDu9NGmvYuymaO3NbAjgy-IkDn9pVemyV-rDIyp9o93NREMJ2kIig1gzvBEtrhx0ZHr72vL4sYxztXFXdBPhn2PclL5fzx0WYx2qMOO1kcbd1CndiD71rIrJc_3YH-Qzfkjgg08pq_OJ7_0S2W6S7O3Fk2H4kosUjjCphDNNdYRA"/><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-[#081d18]/90 text-[#d4a94f] text-[10px] font-bold uppercase tracking-wider border border-[#d4a94f]/40 backdrop-blur-sm">Peça de Aluna</span></div><div class="absolute inset-0 bg-gradient-to-t from-[#0d2822] via-transparent to-transparent opacity-80"></div></div><div class="p-6"><h3 class="font-serif text-xl text-white font-medium mb-1">Mandala Floral em Vidro e Cerâmica</h3><p class="text-xs text-[#d4a94f] font-mono mb-3">Autoria: Aluna Marina P. · São Paulo/SP</p><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Composição harmoniosa em tons de rosa, verde e gema vítrea central. Peça produzida para meditação e alívio do estresse diário.</p></div></div><div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-[#0d2822] rounded-3xl overflow-hidden border border-[#133930] hover:border-[#d4a94f]/60 transition-all duration-300 group flex flex-col justify-between shadow-xl"><div class="relative aspect-[4/5] overflow-hidden bg-black"><img alt="Rosa Imperial em Relevo Tridimensional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqtztkg48QZ3K4ZGEf7XXMgKiAHg39_bW5eP6tW_yezwWgh7cO5VKSBza7XR9yMzNPl6uU72Vfq7EkfLOHEbkYG6YFb6r2Ddg1cohb0gYsljiuulTk8cOQ7B1lPynKx_Hf7himKU13q9E2bUh9ep5ismfSbXFYiLM03XPftSiC5Fg1_rFCHqZslYp_ae_Zb5LS_TTIeRITQYdVVNMzM6cTT0VK1nlQSw7jcVj-4ACREeWk4xn5qbPcVg"/><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-[#081d18]/90 text-[#d4a94f] text-[10px] font-bold uppercase tracking-wider border border-[#d4a94f]/40 backdrop-blur-sm">Peça de Aluna</span></div><div class="absolute inset-0 bg-gradient-to-t from-[#0d2822] via-transparent to-transparent opacity-80"></div></div><div class="p-6"><h3 class="font-serif text-xl text-white font-medium mb-1">Rosa Imperial em Relevo Tridimensional</h3><p class="text-xs text-[#d4a94f] font-mono mb-3">Autoria: Aluna Lúcia F. · Ourinhos/SP</p><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Quadro decorativo com pétalas azuis em sobreposição e fundo em pastilhas brancas. Moldura entalhada e douração artesanal.</p></div></div><div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-[#0d2822] rounded-3xl overflow-hidden border border-[#133930] hover:border-[#d4a94f]/60 transition-all duration-300 group flex flex-col justify-between shadow-xl"><div class="relative aspect-[4/5] overflow-hidden bg-black"><img alt="Mandala Terrosa em Pedras Nobres e Espelhos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwFho26Y2jmJVn50L2XgeJ79MEly-7M_emFZzlfCSGb1n4b2CG7RuMCVJFZ4O3-1wS2QHUuLt-IXNJ48FNy8qKjYDZ_dAqHHEfPlhCPrW51wZDUrtJu5zbBg31z47k0UI1ZX54HkMQQl0JqF3sEu1zc6_h-PS_jQKrupc6iEEAilpnf1PeCDh8viFdr7sugUWSB1OzNQZh7CvNmMbLOiLT1rluU7OHIUjqyodWsNkNVfKVD3Fvq7CUWg"/><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-[#081d18]/90 text-[#d4a94f] text-[10px] font-bold uppercase tracking-wider border border-[#d4a94f]/40 backdrop-blur-sm">Peça de Aluna</span></div><div class="absolute inset-0 bg-gradient-to-t from-[#0d2822] via-transparent to-transparent opacity-80"></div></div><div class="p-6"><h3 class="font-serif text-xl text-white font-medium mb-1">Mandala Terrosa em Pedras e Espelhos</h3><p class="text-xs text-[#d4a94f] font-mono mb-3">Autoria: Aluna Sônia M. · Marília/SP</p><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Geometria sagrada circular com pastilhas metalizadas em cobre, champanhe e madrepérola para compor hall de entrada.</p></div></div></div></div><div class="mt-12 text-center"><a class="inline-flex items-center gap-3 bg-[#d4a94f] hover:bg-[#e2b963] text-[#081d18] px-8 py-4 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-xl shadow-[#d4a94f]/25 hover:-translate-y-0.5" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Fiquei%20encantado%28a%29%20com%20as%20pe%C3%A7as%20dos%20alunos%20e%20quero%20come%C3%A7ar%20meu%20curso." target="_blank"><span>Quero Criar Minha Primeira Obra</span><span class="material-symbols-outlined text-base">arrow_forward</span></a></div></div></section>
+<!-- ============================================================
+       5. ACERVO & GALERIA IMERSIVA COM AS OBRAS REAIS
+       (Integrando https://lh3.googleusercontent.com/aida-public/AB6AXuBzpLir4svuILsW0_rcwAf62ITDYgy-QD0kha7TTxDxN_dU3HSfA7cujwnWzk1gVJS3J3PWDw1s5xROiMsS9flcpJXr2013hIOBXOwo_WA1yBkorB8L1WgmG42mQmWKIQYc_CPJSpNSkV0XnJKYFQyXhtuuq3V4Vf0ZRYn1aoYYaJRjbs7oMghhkEkOqDcTtbUWcvPpItoL9t0R8eFGrVDya9wYooIWyRfaKvMZHaHEMINPdQmn48TSKA e detalhes em mosaico rico)
+       ============================================================ -->
+<section class="py-24 lg:py-32 bg-[#051410] text-white relative" id="acervo">
+<div class="max-w-7xl mx-auto px-5 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+<div>
+<span class="text-xs font-bold uppercase tracking-[0.24em] text-[#d4a94f] mb-3 block">Galeria Autoral</span>
+<h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">
+            Peças que contam histórias e<br/>
+<em class="italic text-[#d6eee4]">transformam ambientes inteiros</em>
+</h2>
+</div>
+<p class="max-w-md text-sm text-[#d6eee4]/70 leading-relaxed">
+          Cada obra nasce de uma intenção. De imagens sacras de Nossa Senhora a placas personalizadas florais e numerações residenciais que valorizam a arquitetura.
+        </p>
+</div>
+<!-- Grid Visual Mosaico Imersivo com https://lh3.googleusercontent.com/aida-public/AB6AXuBzpLir4svuILsW0_rcwAf62ITDYgy-QD0kha7TTxDxN_dU3HSfA7cujwnWzk1gVJS3J3PWDw1s5xROiMsS9flcpJXr2013hIOBXOwo_WA1yBkorB8L1WgmG42mQmWKIQYc_CPJSpNSkV0XnJKYFQyXhtuuq3V4Vf0ZRYn1aoYYaJRjbs7oMghhkEkOqDcTtbUWcvPpItoL9t0R8eFGrVDya9wYooIWyRfaKvMZHaHEMINPdQmn48TSKA em destaque editorial nobre -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Imagem 7 Editorial Expandida -->
+<div class="lg:col-span-7 rounded-3xl overflow-hidden border border-[#d4a94f]/30 shadow-2xl relative group bg-[#0d2822]">
+<img alt="Acervo de Mosaicos Marciah Abreu - Imagens Sacras, Placa 127 com Hortênsias, Espaço Gourmet e Girassol" class="w-full h-auto object-cover group-hover:scale-102 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzpLir4svuILsW0_rcwAf62ITDYgy-QD0kha7TTxDxN_dU3HSfA7cujwnWzk1gVJS3J3PWDw1s5xROiMsS9flcpJXr2013hIOBXOwo_WA1yBkorB8L1WgmG42mQmWKIQYc_CPJSpNSkV0XnJKYFQyXhtuuq3V4Vf0ZRYn1aoYYaJRjbs7oMghhkEkOqDcTtbUWcvPpItoL9t0R8eFGrVDya9wYooIWyRfaKvMZHaHEMINPdQmn48TSKA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#051410] via-transparent to-transparent opacity-80 pointer-events-none"></div>
+<div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-[#081d18]/90 backdrop-blur-md border border-[rgba(214,238,228,0.15)] flex items-center justify-between">
+<div>
+<span class="text-xs uppercase font-bold tracking-widest text-[#d4a94f] block">Coleção Exclusiva</span>
+<span class="font-serif text-base lg:text-lg text-white font-medium">Sacro, Gourmet &amp; Números Residenciais em Flores</span>
+</div>
+<a class="bg-[#d4a94f] hover:bg-[#e2b963] text-[#081d18] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors shrink-0" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Adorei%20as%20pe%C3%A7as%20do%20seu%20acervo%20e%20quero%20encomendar%20uma%20obra." rel="noopener" target="_blank">
+              Encomendar
+            </a>
+</div>
+</div>
+<!-- Cards de Especificações e Variedades do Ateliê -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Obra 1 -->
+<div class="bg-[#0d2822] rounded-2xl p-6 border border-[#133930] hover:border-[#d4a94f]/50 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#d4a94f]">Arte Sacra &amp; Devoção</span>
+<span class="text-xs text-white/50 font-mono">Sob Encomenda</span>
+</div>
+<h3 class="font-serif text-xl text-white font-semibold mb-2">Nossa Senhora &amp; Santos Padroeiros</h3>
+<p class="text-sm text-[#d6eee4]/75 leading-relaxed">
+              Mantos minuciosamente compostos com pastilhas de vidro azul cobalto, coroas em tesselas douradas e relevos que refletem a fé e a paz no lar.
+            </p>
+</div>
+<!-- Obra 2 -->
+<div class="bg-[#0d2822] rounded-2xl p-6 border border-[#133930] hover:border-[#d4a94f]/50 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#d97757]">Arquitetura &amp; Entrada</span>
+<span class="text-xs text-white/50 font-mono">Personalizado</span>
+</div>
+<h3 class="font-serif text-xl text-white font-semibold mb-2">Números Residenciais com Hortênsias</h3>
+<p class="text-sm text-[#d6eee4]/75 leading-relaxed">
+              Placas com ferros forjados, algarismos visíveis de alto contraste e flores tridimensionais que acolhem as visitas com beleza eterna.
+            </p>
+</div>
+<!-- Obra 3 -->
+<div class="bg-[#0d2822] rounded-2xl p-6 border border-[#133930] hover:border-[#d4a94f]/50 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#d6eee4]">Gourmet &amp; Celebração</span>
+<span class="text-xs text-white/50 font-mono">Peça Afetiva</span>
+</div>
+<h3 class="font-serif text-xl text-white font-semibold mb-2">Placas de Homenagem em Família</h3>
+<p class="text-sm text-[#d6eee4]/75 leading-relaxed">
+              Paredes de churrasqueira, áreas gourmet e sítios ganham identidade única com o nome dos patriarcas, temperos e desenhos afetivos.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================
+       6. DEPOIMENTOS REAIS: TRANSFORMAÇÃO PESSOAL & ALÍVIO DO ESTRESSE
+       ============================================================ -->
+<section class="py-24 lg:py-32 bg-[#eee9dc] relative stone-texture overflow-hidden" id="depoimentos-video"><div class="max-w-7xl mx-auto px-5 lg:px-8"><div class="max-w-3xl mx-auto text-center mb-16"><div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#133930] text-[#d6eee4] text-xs font-semibold uppercase tracking-[0.2em] mb-4"><span class="w-2 h-2 rounded-full bg-[#d4a94f] animate-pulse"></span> Prova Social em Vídeo</div><h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0d2822] leading-tight font-normal">A Transformação Vista por <br/><span class="text-[#2e7d69] italic font-normal">Quem Já Viveu a Experiência</span></h2><p class="text-base text-[#0d2822]/70 mt-4 leading-relaxed">Histórias de quem trocou o estresse do dia a dia pelo alívio sensorial das tesselas no ateliê da Márciah.</p></div><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div class="bg-white rounded-3xl overflow-hidden border border-[#0d2822]/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"><div class="relative aspect-[16/11] overflow-hidden bg-[#0d2822] cursor-pointer" onclick="openVideoModal('Como venci o burnout e a ansiedade crônica cortando minha primeira mandala', 'Carla Lucena · Ex-executiva corporativa e aluna há 2 anos', '05:40')"><img alt="Vídeo Depoimento Carla Lucena" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC226wM13zbLaE6ZjL6kwj83sIwIf0HuEFubtYKpl5g-sUw-rDVT_YdEK0MnuBPf95Yi6oMttoAX2cQTHyg4qF59y8aHOPfwkvPBRW-c9BbqXSMjvfXrz2x7a2nOemdIeRPxOCrDE5z11GtNuCjinPiVFeSzC3fOaojP-wpu3j0BO_YiORo2uCETH3j7Z3udUvgu2uJEXvCKH30P9o70_PHXoHrXDkjXbXnG1HR0fJIwxtYm6F9tDZH0w"/><div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors flex items-center justify-center"><div class="w-14 h-14 rounded-full bg-[#d4a94f] text-[#081d18] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-3xl">play_arrow</span></div></div><div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#081d18]/90 text-white font-mono text-[11px] font-semibold">05:40</div><div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-[#0d2822] text-[10px] font-bold uppercase tracking-wider">Alívio do Burnout</div></div><div class="p-6"><h3 class="font-serif text-lg font-semibold text-[#0d2822] mb-2 leading-snug">“Como venci o burnout e a ansiedade crônica cortando minha primeira mandala.”</h3><p class="text-xs text-[#0d2822]/70 leading-relaxed mb-4">Carla relata o momento em que largou remédios após descobrir a ancoragem motora do mosaico artesanal.</p><div class="flex items-center justify-between pt-4 border-t border-[#0d2822]/10"><span class="text-xs font-bold text-[#0d2822]">Carla Lucena</span><button class="text-xs font-bold text-[#2e7d69] hover:text-[#d4a94f] flex items-center gap-1" onclick="openVideoModal('Como venci o burnout e a ansiedade crônica cortando minha primeira mandala', 'Carla Lucena · Ex-executiva corporativa', '05:40')">Assistir Vídeo →</button></div></div></div><div class="bg-white rounded-3xl overflow-hidden border border-[#0d2822]/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"><div class="relative aspect-[16/11] overflow-hidden bg-[#0d2822] cursor-pointer" onclick="openVideoModal('Nunca tinha feito artesanato: hoje tenho minhas próprias encomendas', 'Renata Prado · Artesã e Empreendedora', '07:15')"><img alt="Vídeo Depoimento Renata Prado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzW0WIlO-3G1XqhSYjA-NPgZsNGdl8cYGT8f4Gt0w_oD-RxQA4MN32urdYCzdDxD7yfEhOCmO784y7UK061gld4p2LCcmypEauCY3KA40p3gC4dfaQfnGc3fFNlZ7-GgLxIP8SMFAyj8-11MdEkyPgZpLEz_0OcbcrKLkIuU7FSTqmlrL1ksJX0VLan2Ri9Z1ZqfF4Yh4nZKz82_NBVTxqWZl8Vt8k7PxnUL6GMxfJVHnY9oTntDOGpQ"/><div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors flex items-center justify-center"><div class="w-14 h-14 rounded-full bg-[#d4a94f] text-[#081d18] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-3xl">play_arrow</span></div></div><div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#081d18]/90 text-white font-mono text-[11px] font-semibold">07:15</div><div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-[#0d2822] text-[10px] font-bold uppercase tracking-wider">Nova Carreira</div></div><div class="p-6"><h3 class="font-serif text-lg font-semibold text-[#0d2822] mb-2 leading-snug">“Nunca tinha feito artesanato: hoje tenho minhas próprias encomendas.”</h3><p class="text-xs text-[#0d2822]/70 leading-relaxed mb-4">Renata explica como a didática prática da Márciah permitiu faturar com placas residenciais personalizadas em 90 dias.</p><div class="flex items-center justify-between pt-4 border-t border-[#0d2822]/10"><span class="text-xs font-bold text-[#0d2822]">Renata Prado</span><button class="text-xs font-bold text-[#2e7d69] hover:text-[#d4a94f] flex items-center gap-1" onclick="openVideoModal('Nunca tinha feito artesanato: hoje tenho minhas próprias encomendas', 'Renata Prado · Artesã e Empreendedora', '07:15')">Assistir Vídeo →</button></div></div></div><div class="bg-white rounded-3xl overflow-hidden border border-[#0d2822]/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"><div class="relative aspect-[16/11] overflow-hidden bg-[#0d2822] cursor-pointer" onclick="openVideoModal('O momento em família sem telas que uniu meus filhos adolescentes', 'Marcelo Augusto e Filhos · Marília/SP', '04:30')"><img alt="Vídeo Depoimento Marcelo Augusto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzpLir4svuILsW0_rcwAf62ITDYgy-QD0kha7TTxDxN_dU3HSfA7cujwnWzk1gVJS3J3PWDw1s5xROiMsS9flcpJXr2013hIOBXOwo_WA1yBkorB8L1WgmG42mQmWKIQYc_CPJSpNSkV0XnJKYFQyXhtuuq3V4Vf0ZRYn1aoYYaJRjbs7oMghhkEkOqDcTtbUWcvPpItoL9t0R8eFGrVDya9wYooIWyRfaKvMZHaHEMINPdQmn48TSKA"/><div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors flex items-center justify-center"><div class="w-14 h-14 rounded-full bg-[#d4a94f] text-[#081d18] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-3xl">play_arrow</span></div></div><div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#081d18]/90 text-white font-mono text-[11px] font-semibold">04:30</div><div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-[#0d2822] text-[10px] font-bold uppercase tracking-wider">Conexão Familiar</div></div><div class="p-6"><h3 class="font-serif text-lg font-semibold text-[#0d2822] mb-2 leading-snug">“O momento em família sem telas que uniu meus filhos adolescentes.”</h3><p class="text-xs text-[#0d2822]/70 leading-relaxed mb-4">Como uma oficina prática de fim de semana gerou conversa real, união e orgulho ao finalizarem juntos um painel de jardim.</p><div class="flex items-center justify-between pt-4 border-t border-[#0d2822]/10"><span class="text-xs font-bold text-[#0d2822]">Marcelo Augusto</span><button class="text-xs font-bold text-[#2e7d69] hover:text-[#d4a94f] flex items-center gap-1" onclick="openVideoModal('O momento em família sem telas que uniu meus filhos adolescentes', 'Marcelo Augusto e Filhos', '04:30')">Assistir Vídeo →</button></div></div></div></div></div></section><section class="py-24 lg:py-32 bg-[#f6f3eb] relative" id="depoimentos">
+<div class="max-w-7xl mx-auto px-5 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-[0.24em] text-[#d97757] mb-3 block">Relatos do Ateliê</span>
+<h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0d2822] font-normal leading-tight">
+          Vidas que encontraram calma e<br/>
+<em class="italic text-[#d97757]">propósito em cada corte</em>
+</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Depoimento 1: Burnout e Ansiedade -->
+<article class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-[#0d2822]/8 flex flex-col justify-between">
+<div>
+<div class="text-[#d4a94f] text-base mb-4 tracking-wider">★★★★★</div>
+<p class="font-serif italic text-base lg:text-lg text-[#0d2822] leading-relaxed mb-6">
+              “Eu estava no ápice do burnout corporativo. Já tinha tentado três aplicativos de respiração e nenhum segurava minha cabeça. No momento em que segurei o alicate e precisei focar no corte da primeira pastilha, o turbilhão silenciou. O mosaico foi minha cura.”
+            </p>
+</div>
+<div class="flex items-center gap-4 pt-5 border-t border-[#0d2822]/10">
+<div class="w-11 h-11 rounded-full bg-[#d6eee4] text-[#0d2822] font-bold text-sm flex items-center justify-center font-serif">
+              CL
+            </div>
+<div>
+<span class="block text-sm font-bold text-[#0d2822]">Carla Lucena</span>
+<span class="text-xs text-[#0d2822]/60">Aluna há 2 anos · Marília/SP</span>
+</div>
+</div>
+</article>
+<!-- Depoimento 2: Empreendedorismo e Nova Carreira -->
+<article class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-[#0d2822]/8 flex flex-col justify-between">
+<div>
+<div class="text-[#d4a94f] text-base mb-4 tracking-wider">★★★★★</div>
+<p class="font-serif italic text-base lg:text-lg text-[#0d2822] leading-relaxed mb-6">
+              “A Márciah não esconde nenhum segredo técnico. Aprendi a cortar vidro com segurança, a rejuntar sem arranhar e a calcular preços. Hoje vendo placas para condomínios e casas de campo com agenda cheia!”
+            </p>
+</div>
+<div class="flex items-center gap-4 pt-5 border-t border-[#0d2822]/10">
+<div class="w-11 h-11 rounded-full bg-[#fbeccb] text-[#805e19] font-bold text-sm flex items-center justify-center font-serif">
+              RP
+            </div>
+<div>
+<span class="block text-sm font-bold text-[#0d2822]">Renata Prado</span>
+<span class="text-xs text-[#0d2822]/60">Artesã e Empreendedora</span>
+</div>
+</div>
+</article>
+<!-- Depoimento 3: Família e Conexão Longe das Telas -->
+<article class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-[#0d2822]/8 flex flex-col justify-between">
+<div>
+<div class="text-[#d4a94f] text-base mb-4 tracking-wider">★★★★★</div>
+<p class="font-serif italic text-base lg:text-lg text-[#0d2822] leading-relaxed mb-6">
+              “Fizemos uma oficina de fim de semana com meus filhos adolescentes. Foi a primeira vez em anos que passamos 4 horas inteiras conversando, rindo e criando um painel de jardim sem ninguém olhar o celular.”
+            </p>
+</div>
+<div class="flex items-center gap-4 pt-5 border-t border-[#0d2822]/10">
+<div class="w-11 h-11 rounded-full bg-[#f4c2b2] text-[#8c371d] font-bold text-sm flex items-center justify-center font-serif">
+              MA
+            </div>
+<div>
+<span class="block text-sm font-bold text-[#0d2822]">Marcelo Augusto</span>
+<span class="text-xs text-[#0d2822]/60">Oficina em Família</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- ============================================================
+       7. CAMINHOS DE CTA: QUAL É O SEU MOMENTO HOJE?
+       Direcionamento personalizado para WhatsApp
+       ============================================================ -->
+<section class="py-24 lg:py-32 bg-gradient-to-b from-[#081d18] to-[#051410] text-white relative dark-stone-texture" id="contato"><div class="max-w-7xl mx-auto px-5 lg:px-8" id="cursos"><div class="text-center max-w-3xl mx-auto mb-16"><div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#133930] text-[#d4a94f] text-xs font-bold uppercase tracking-[0.2em] mb-4"><span class="w-2 h-2 rounded-full bg-[#d4a94f] animate-pulse"></span> Matrículas Abertas para Novas Turmas</div><h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">Dê o Primeiro Passo: <br/><span class="text-[#d6eee4] italic">Escolha Seu Formato de Aprendizado</span></h2><p class="text-base text-[#d6eee4]/80 mt-4 leading-relaxed">Turmas com vagas reduzidas para acompanhamento individualizado da professora Márciah Abreu.</p></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch"><div class="bg-[#0d2822] rounded-3xl p-8 border border-[#133930] hover:border-[#d4a94f]/50 transition-all flex flex-col justify-between shadow-xl"><div class="space-y-4"><div class="flex justify-between items-center"><span class="text-[11px] font-mono uppercase tracking-widest text-[#d4a94f]">Módulo Terapêutico</span><span class="text-xs text-white/50">Semanal</span></div><h3 class="font-serif text-2xl text-white font-medium">Oficina Presencial de Desaceleração</h3><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Ideal para quem busca desacelerar a mente, controlar o estresse e criar em um ambiente de paz e convivência acolhedora.</p><ul class="text-xs text-[#d6eee4]/80 space-y-2.5 pt-4 border-t border-white/10"><li class="flex items-center gap-2"><span>✓</span> 4 encontros mensais de 3 horas</li><li class="flex items-center gap-2"><span>✓</span> Alicates e ferramentas inclusos no ateliê</li><li class="flex items-center gap-2"><span>✓</span> Você leva sua obra finalizada para casa</li></ul></div><div class="pt-8 mt-6 border-t border-white/10"><a class="w-full block text-center py-3.5 px-6 rounded-full border border-[#d4a94f] text-[#d4a94f] hover:bg-[#d4a94f] hover:text-[#081d18] font-bold text-xs uppercase tracking-widest transition-all" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Quero%20garantir%20minha%20vaga%20na%20Oficina%20Presencial%20de%20Desacelera%C3%A7%C3%A3o." target="_blank">Garantir Vaga Presencial</a></div></div><div class="bg-gradient-to-b from-[#133930] to-[#081d18] rounded-3xl p-8 border-2 border-[#d4a94f] relative flex flex-col justify-between shadow-2xl scale-102"><div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#d4a94f] text-[#081d18] text-[10px] font-extrabold uppercase tracking-widest shadow-md">Mais Procurado</div><div class="space-y-4 pt-2"><div class="flex justify-between items-center"><span class="text-[11px] font-mono uppercase tracking-widest text-[#d4a94f]">Formação Completa</span><span class="text-xs text-[#d4a94f] font-semibold">Certificado Incluso</span></div><h3 class="font-serif text-2xl text-white font-medium">Formação Profissional em Mosaico</h3><p class="text-xs text-[#d6eee4]/85 leading-relaxed">Do básico aos segredos de venda de murais, peças sacras e projetos residenciais para quem quer empreender com arte.</p><ul class="text-xs text-[#d6eee4]/90 space-y-2.5 pt-4 border-t border-white/10"><li class="flex items-center gap-2"><span class="text-[#d4a94f]">✓</span> Técnicas em cerâmica, madeira, vidro e cimento</li><li class="flex items-center gap-2"><span class="text-[#d4a94f]">✓</span> Mentoria direta e correção de cortes com a Márciah</li><li class="flex items-center gap-2"><span class="text-[#d4a94f]">✓</span> Guia de precificação e atração de clientes</li></ul></div><div class="pt-8 mt-6 border-t border-white/10"><a class="w-full block text-center py-4 px-6 rounded-full bg-[#d4a94f] hover:bg-[#e2b963] text-[#081d18] font-extrabold text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#d4a94f]/30" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Quero%20conversar%20sobre%20a%20Forma%C3%A7%C3%A3o%20Profissional%20em%20Mosaico%20e%20valores." target="_blank">Garantir Vaga no Curso</a></div></div><div class="bg-[#0d2822] rounded-3xl p-8 border border-[#133930] hover:border-[#d4a94f]/50 transition-all flex flex-col justify-between shadow-xl"><div class="space-y-4"><div class="flex justify-between items-center"><span class="text-[11px] font-mono uppercase tracking-widest text-[#d4a94f]">Peça Exclusiva</span><span class="text-xs text-white/50">Sob Medida</span></div><h3 class="font-serif text-2xl text-white font-medium">Encomenda de Obra Personalizada</h3><p class="text-xs text-[#d6eee4]/75 leading-relaxed">Encomende diretamente com a Márciah murais de parede, placas residenciais, tampos de mesa ou imagens sacras personalizadas.</p><ul class="text-xs text-[#d6eee4]/80 space-y-2.5 pt-4 border-t border-white/10"><li class="flex items-center gap-2"><span>✓</span> Projeto gráfico e paleta exclusiva pré-aprovados</li><li class="flex items-center gap-2"><span>✓</span> Materiais de alta durabilidade e resistência</li><li class="flex items-center gap-2"><span>✓</span> Entrega segura em todo o território nacional</li></ul></div><div class="pt-8 mt-6 border-t border-white/10"><a class="w-full block text-center py-3.5 px-6 rounded-full border border-white/20 hover:border-[#d4a94f] text-white hover:text-[#d4a94f] font-bold text-xs uppercase tracking-widest transition-all" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20uma%20encomenda%20sob%20medida." target="_blank">Solicitar Orçamento no WhatsApp</a></div></div></div></div></section>
+<!-- ============================================================
+       RODAPÉ NOBRE
+       ============================================================ -->
+<footer class="bg-[#030d0a] text-white/70 py-16 border-t border-[rgba(214,238,228,0.12)]">
+<div class="max-w-7xl mx-auto px-5 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
+<!-- Coluna Marca -->
+<div class="md:col-span-2">
+<div class="flex items-center gap-3.5 mb-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#d4a94f] to-[#1a5043] flex items-center justify-center text-white font-serif text-lg font-bold">
+              M
+            </div>
+<div class="flex flex-col">
+<span class="text-white text-base font-extrabold tracking-wider uppercase font-serif">Marciah Abreu Mosaicos</span>
+<span class="text-[#d6eee4]/60 text-[10px] tracking-widest uppercase">Ateliê de Criação &amp; Ensino Tátil</span>
+</div>
+</div>
+<p class="text-xs text-white/60 leading-relaxed max-w-md">
+            Ensinando a arte milenar do mosaico desde 2009 como ferramenta de presença consciente, expressão estética, alívio do estresse diário e transformação emocional.
+          </p>
+</div>
+<!-- Coluna Navegação -->
+<div>
+<span class="text-xs uppercase font-bold tracking-widest text-[#d4a94f] block mb-4">Mapa do Ateliê</span>
+<ul class="text-xs space-y-2.5">
+<li><a class="hover:text-white transition-colors" href="#inicio">Início</a></li>
+<li><a class="hover:text-white transition-colors" href="#neurociencia">Neurociência e Mente</a></li>
+<li><a class="hover:text-white transition-colors" href="#marciah">Sobre a Professora Márciah</a></li>
+<li><a class="hover:text-white transition-colors" href="#aprender">O Que Você Aprende</a></li>
+<li><a class="hover:text-white transition-colors" href="#acervo">Acervo e Encomendas</a></li>
+</ul>
+</div>
+<!-- Coluna Endereço e Contato -->
+<div>
+<span class="text-xs uppercase font-bold tracking-widest text-[#d4a94f] block mb-4">Atendimento &amp; Localização</span>
+<p class="text-xs leading-relaxed text-white/60 mb-3">
+            Av. Guaianazes, 90 · Marília / SP<br/>
+            Aulas presenciais e encomendas para todo o Brasil.
+          </p>
+<a class="inline-flex items-center gap-1.5 text-xs text-[#d6eee4] hover:text-[#d4a94f] transition-colors" href="https://www.instagram.com/mosaicosmarciahabreu" rel="noopener" target="_blank">
+<span>Instagram: @mosaicosmarciahabreu</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</a>
+</div>
+</div>
+<div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/40 gap-4">
+<p>© 2026 Marciah Abreu Mosaicos Artesanais. Todos os direitos reservados.</p>
+<p>Desenvolvido com foco em presença, clareza, arte e bem-estar sensorial.</p>
+</div>
+</div>
+</footer>
+<!-- ============================================================
+       SCRIPTS: GSAP E SCROLLTRIGGER PARA O EFEITO DE MOSAICO SE MONTANDO
+       ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Registra plugin com fallback limpo
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Respeita preferência do usuário por movimento reduzido
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      /* ==========================================================
+         ANIMAÇÃO DO HERO: MOSAICO SE ENCAIXANDO VIA SCROLLTRIGGER
+         Metáfora viva: do caos disperso ao encaixe harmônico perfeito!
+         ========================================================== */
+      const mosaicTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#hero-mosaic-zone',
+          start: 'top 80%',
+          end: 'bottom 20%',
+          scrub: 1.2,
+          toggleActions: 'play reverse play reverse'
+        }
+      });
+
+      // As tesselas partem de órbitas dispersas e caóticas e convergem magneticamente para as bordas do canvas
+      mosaicTl
+        .to('#tess-1', { x: 45, y: 55, rotation: 0, scale: 0.9, ease: 'power2.out' }, 0)
+        .to('#tess-2', { x: -55, y: 35, rotation: 0, scale: 0.95, ease: 'power2.out' }, 0)
+        .to('#tess-3', { x: 35, y: -45, rotation: 0, scale: 0.9, ease: 'power2.out' }, 0)
+        .to('#tess-4', { x: -40, y: -38, rotation: 0, scale: 1, ease: 'power2.out' }, 0)
+        .to('#tess-5', { x: 65, y: 0, rotation: 0, scale: 0.85, ease: 'power2.out' }, 0)
+        .to('#tess-6', { x: -62, y: 0, rotation: 0, scale: 0.9, ease: 'power2.out' }, 0)
+        .to('#tess-7', { x: -48, y: 15, rotation: 0, scale: 0.95, ease: 'power2.out' }, 0)
+        .to('#tess-8', { x: 50, y: -20, rotation: 0, scale: 0.9, ease: 'power2.out' }, 0)
+        .to('#tess-9', { y: 22, rotation: 0, scale: 0.85, ease: 'power2.out' }, 0)
+        .to('#tess-10', { y: -26, rotation: 0, scale: 0.9, ease: 'power2.out' }, 0)
+        // Zoom suave e ganho de nitidez e brilho na imagem da obra central
+        .to('#hero-main-photo', { scale: 1.05, filter: 'contrast(110%) brightness(102%)', ease: 'power1.out' }, 0)
+        .to('#mosaic-canvas-target', {
+          boxShadow: '0 45px 95px rgba(0,0,0,0.8), 0 0 60px rgba(212, 169, 79, 0.35)',
+          borderColor: 'rgba(212, 169, 79, 0.9)',
+          ease: 'power1.out'
+        }, 0)
+        .to('#floating-stamp', { y: -12, scale: 1.04, ease: 'power2.out' }, 0.2);
+
+      // Entrada suave do editorial no carregamento
+      gsap.from('#hero-editorial > *', {
+        opacity: 0,
+        y: 28,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power3.out'
+      });
+
+      // Animação de revelação para as seções de neurociência e mestre
+      gsap.from('.bg-white.rounded-2xl', {
+        scrollTrigger: {
+          trigger: '#neurociencia',
+          start: 'top 70%'
+        },
+        opacity: 0,
+        y: 35,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power2.out'
+      });
+    });
+  </script>
+<div class="fixed inset-0 z-50 bg-[#051410]/95 backdrop-blur-md hidden items-center justify-center p-4 lg:p-8 transition-opacity duration-300 opacity-0" id="video-modal"><div class="relative w-full max-w-4xl bg-[#081d18] border border-[#d4a94f]/40 rounded-3xl overflow-hidden shadow-2xl"><div class="flex items-center justify-between p-5 border-b border-[rgba(214,238,228,0.12)] bg-[#0d2822]"><div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-[#d4a94f] animate-pulse"></span><h4 class="text-sm font-semibold text-white tracking-wide font-serif" id="video-modal-title">Depoimento Real de Aluno</h4></div><button class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" onclick="closeVideoModal()"><span class="material-symbols-outlined text-lg">close</span></button></div><div class="relative aspect-video bg-black flex items-center justify-center"><div class="w-full h-full relative overflow-hidden flex flex-col justify-end p-8" id="video-mock-screen"><div class="absolute inset-0 bg-cover bg-center" id="video-modal-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC226wM13zbLaE6ZjL6kwj83sIwIf0HuEFubtYKpl5g-sUw-rDVT_YdEK0MnuBPf95Yi6oMttoAX2cQTHyg4qF59y8aHOPfwkvPBRW-c9BbqXSMjvfXrz2x7a2nOemdIeRPxOCrDE5z11GtNuCjinPiVFeSzC3fOaojP-wpu3j0BO_YiORo2uCETH3j7Z3udUvgu2uJEXvCKH30P9o70_PHXoHrXDkjXbXnG1HR0fJIwxtYm6F9tDZH0w');"><div class="absolute inset-0 bg-[#051410]/60"></div></div><div class="relative z-10 space-y-3"><div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4a94f] text-[#081d18] text-xs font-bold uppercase tracking-wider"><span class="material-symbols-outlined text-sm">videocam</span> Histórico de Transformação</div><p class="text-white text-lg sm:text-2xl font-serif italic max-w-2xl leading-snug" id="video-modal-quote">“O mosaico foi a virada de chave para a minha mente e para a minha ansiedade.”</p><p class="text-[#d6eee4]/80 text-sm font-medium" id="video-modal-author">Carla Lucena · Aluna do Curso Presencial e Online</p></div><div class="relative z-10 w-full mt-6 flex items-center gap-4 text-white text-xs"><button class="w-10 h-10 rounded-full bg-[#d4a94f] text-[#081d18] flex items-center justify-center"><span class="material-symbols-outlined">pause</span></button><div class="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden"><div class="h-full bg-[#d4a94f] w-1/3 rounded-full"></div></div><span>03:14 / 08:42</span></div></div></div><div class="p-6 bg-[#081d18] flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/5"><p class="text-xs text-[#d6eee4]/75">Quer vivenciar essa mesma transformação no seu dia a dia?</p><a class="bg-[#d4a94f] hover:bg-[#e2b963] text-[#081d18] px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all" href="https://wa.me/5514981226355?text=Ol%C3%A1%2C%20M%C3%A1rciah!%20Vi%20os%20depoimentos%20dos%20alunos%20e%20quero%20garantir%20minha%20vaga%20no%20curso." target="_blank">Garantir Minha Vaga</a></div></div></div><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6afb816a90b8f2d28a4ea6c1" data-netlify-site-id="542c3b23-4978-4514-b01d-ead97e3845f0" data-agent-runner-id="6afb80a81b3b878c6ff58438"></script>
+</body></html>
